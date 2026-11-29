@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelVista | Explore India</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="#">Travel<span>Vista</span></a>
+    <nav>
+      <a href="#destinations">Destinations</a>
+      <a href="#packages">Packages</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" onclick="scrollToSection('packages')">Book a Trip</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">DISCOVER • EXPLORE • EXPERIENCE</p>
+        <h1>Find your next<br><span>beautiful journey.</span></h1>
+        <p class="hero-text">Explore amazing destinations, hand-picked travel packages and unforgettable experiences across India.</p>
+        <div class="hero-actions">
+          <button class="primary" onclick="scrollToSection('destinations')">Explore Destinations</button>
+          <button class="secondary" onclick="scrollToSection('packages')">View Packages</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-card">
+      <div>
+        <label>Where to?</label>
+        <select id="destinationSelect">
+          <option>Goa</option>
+          <option>Manali</option>
+          <option>Jaipur</option>
+          <option>Kerala</option>
+          <option>Rishikesh</option>
+        </select>
+      </div>
+      <div>
+        <label>Travel type</label>
+        <select id="travelType">
+          <option>Adventure</option>
+          <option>Beach</option>
+          <option>Culture</option>
+          <option>Nature</option>
+          <option>Family</option>
+        </select>
+      </div>
+      <div>
+        <label>Duration</label>
+        <select id="duration">
+          <option>3-4 Days</option>
+          <option>5-7 Days</option>
+          <option>8-10 Days</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="searchTrip()">Search Trips</button>
+    </section>
+
+    <section id="destinations" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">POPULAR PLACES</p>
+          <h2>Top destinations</h2>
+        </div>
+        <p>From beaches to mountains, discover places worth remembering.</p>
+      </div>
+      <div class="destination-grid">
+        <article class="destination-card goa">
+          <div class="overlay"></div>
+          <div class="card-content"><span>Beach</span><h3>Goa</h3><p>Sun, sand & vibrant nights</p></div>
+        </article>
+        <article class="destination-card manali">
+          <div class="overlay"></div>
+          <div class="card-content"><span>Mountains</span><h3>Manali</h3><p>Snowy peaks & peaceful valleys</p></div>
+        </article>
+        <article class="destination-card jaipur">
+          <div class="overlay"></div>
+          <div class="card-content"><span>Heritage</span><h3>Jaipur</h3><p>Royal forts & colourful culture</p></div>
+        </article>
+        <article class="destination-card kerala">
+          <div class="overlay"></div>
+          <div class="card-content"><span>Nature</span><h3>Kerala</h3><p>Backwaters, beaches & greenery</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="packages" class="section light">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TRAVEL PACKAGES</p>
+          <h2>Plan it. Pack it. Go.</h2>
+        </div>
+      </div>
+      <div class="package-grid">
+        <article class="package">
+          <div class="package-img package-goa"></div>
+          <div class="package-body">
+            <div class="rating">★★★★★ <small>4.9</small></div>
+            <h3>Goa Beach Escape</h3>
+            <p>4 Days / 3 Nights • Hotels • Sightseeing</p>
+            <div class="package-bottom"><strong>₹12,999</strong><button onclick="bookPackage('Goa Beach Escape')">Book Now</button></div>
+          </div>
+        </article>
+        <article class="package">
+          <div class="package-img package-manali"></div>
+          <div class="package-body">
+            <div class="rating">★★★★★ <small>4.8</small></div>
+            <h3>Manali Mountain Trip</h3>
+            <p>5 Days / 4 Nights • Hotel • Transfers</p>
+            <div class="package-bottom"><strong>₹15,499</strong><button onclick="bookPackage('Manali Mountain Trip')">Book Now</button></div>
+          </div>
+        </article>
+        <article class="package">
+          <div class="package-img package-kerala"></div>
+          <div class="package-body">
+            <div class="rating">★★★★★ <small>4.9</small></div>
+            <h3>Kerala Nature Tour</h3>
+            <p>6 Days / 5 Nights • Houseboat • Meals</p>
+            <div class="package-bottom"><strong>₹19,999</strong><button onclick="bookPackage('Kerala Nature Tour')">Book Now</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about section">
+      <div class="about-box">
+        <p class="eyebrow">WHY TRAVELVISTA?</p>
+        <h2>Travel made simple.</h2>
+        <p>TravelVista is a student capstone project designed as a modern travel and tourism website. Users can explore destinations, compare packages and start a booking request from one place.</p>
+        <div class="stats">
+          <div><strong>25+</strong><span>Destinations</span></div>
+          <div><strong>50+</strong><span>Packages</span></div>
+          <div><strong>4.8/5</strong><span>Avg. Rating</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact section">
+      <div>
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2>Ready for your next adventure?</h2>
+        <p>Tell us where you want to go and we will help you plan the journey.</p>
+      </div>
+      <form onsubmit="submitContact(event)">
+        <input id="name" type="text" placeholder="Your name" required>
+        <input id="email" type="email" placeholder="Email address" required>
+        <textarea id="message" rows="4" placeholder="Tell us about your trip" required></textarea>
+        <button class="primary" type="submit">Send Enquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo">Travel<span>Vista</span></div>
+    <p>© 2026 TravelVista. Student Capstone Project.</p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
