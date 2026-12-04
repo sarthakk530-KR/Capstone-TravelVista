@@ -1,168 +1,757 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TravelVista | Explore India</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelVist - Discover Your Next Adventure</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #FF5A5F;
+            --primary-dark: #E0484D;
+            --secondary: #0A192F;
+            --text-main: #2D3748;
+            --text-muted: #718096;
+            --bg-light: #F7FAFC;
+            --white: #FFFFFF;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(255, 90, 95, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(10, 25, 47, 0.5), rgba(10, 25, 47, 0.7)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            max-width: 800px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 600px;
+            color: #E2E8F0;
+        }
+
+        /* Interactive Search Bar Widget */
+        .search-widget {
+            background: var(--white);
+            padding: 12px;
+            border-radius: 60px;
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            max-width: 700px;
+            box-shadow: var(--shadow-lg);
+            align-items: center;
+        }
+
+        .search-field {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 0 15px;
+            border-right: 1px solid #E2E8F0;
+            text-align: left;
+        }
+
+        .search-field:last-child {
+            border-right: none;
+        }
+
+        .search-field label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .search-field input, .search-field select {
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: var(--text-main);
+            background: transparent;
+            padding-top: 4px;
+            font-weight: 500;
+        }
+
+        .search-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: background 0.2s;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Destinations Section */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px 50px 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid #CBD5E0;
+            background: var(--white);
+            color: var(--text-main);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--secondary);
+            color: var(--white);
+            border-color: var(--secondary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 240px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .location {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .rating {
+            color: #D69E2E;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .card-content h3 {
+            font-size: 20px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #EDF2F7;
+        }
+
+        .price-tag span {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .price-tag strong {
+            font-size: 20px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 25, 47, 0.6);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: var(--white);
+            width: 100%;
+            max-width: 480px;
+            border-radius: var(--radius);
+            padding: 35px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal h3 {
+            font-size: 24px;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .modal p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #EDF2F7;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .close-modal:hover {
+            background: #CBD5E0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--secondary);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #CBD5E0;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+        }
+
+        .modal .btn-primary {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 60px 20px 30px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            background: rgba(255, 255, 255, 0.05);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .search-widget {
+                flex-direction: column;
+                border-radius: var(--radius);
+                padding: 20px;
+            }
+            .search-field {
+                border-right: none;
+                border-bottom: 1px solid #EDF2F7;
+                padding: 10px 0;
+                width: 100%;
+            }
+            .search-btn {
+                width: 100%;
+                border-radius: 8px;
+                margin-top: 10px;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header class="navbar">
-    <a class="logo" href="#">Travel<span>Vista</span></a>
-    <nav>
-      <a href="#destinations">Destinations</a>
-      <a href="#packages">Packages</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="nav-btn" onclick="scrollToSection('packages')">Book a Trip</button>
-  </header>
 
-  <main>
+    <!-- Header / Navbar -->
+    <header>
+        <a href="#" class="logo">Travel<span>Vist</span></a>
+        <nav>
+            <ul>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#">Tours</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="btn-primary" onclick="openModal()">Book Adventure</button>
+    </header>
+
+    <!-- Hero Section -->
     <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">DISCOVER • EXPLORE • EXPERIENCE</p>
-        <h1>Find your next<br><span>beautiful journey.</span></h1>
-        <p class="hero-text">Explore amazing destinations, hand-picked travel packages and unforgettable experiences across India.</p>
-        <div class="hero-actions">
-          <button class="primary" onclick="scrollToSection('destinations')">Explore Destinations</button>
-          <button class="secondary" onclick="scrollToSection('packages')">View Packages</button>
+        <h1>Discover Your Next Unforgettable Journey</h1>
+        <p>Curated luxury and authentic cultural experiences designed around your schedule.</p>
+        
+        <div class="search-widget">
+            <div class="search-field">
+                <label>Location</label>
+                <input type="text" placeholder="Where are you going?">
+            </div>
+            <div class="search-field">
+                <label>Date</label>
+                <input type="date">
+            </div>
+            <div class="search-field">
+                <label>Guests</label>
+                <select>
+                    <option>1 Traveler</option>
+                    <option>2 Travelers</option>
+                    <option>Family (3+)</option>
+                </select>
+            </div>
+            <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
         </div>
-      </div>
     </section>
 
-    <section class="search-card">
-      <div>
-        <label>Where to?</label>
-        <select id="destinationSelect">
-          <option>Goa</option>
-          <option>Manali</option>
-          <option>Jaipur</option>
-          <option>Kerala</option>
-          <option>Rishikesh</option>
-        </select>
-      </div>
-      <div>
-        <label>Travel type</label>
-        <select id="travelType">
-          <option>Adventure</option>
-          <option>Beach</option>
-          <option>Culture</option>
-          <option>Nature</option>
-          <option>Family</option>
-        </select>
-      </div>
-      <div>
-        <label>Duration</label>
-        <select id="duration">
-          <option>3-4 Days</option>
-          <option>5-7 Days</option>
-          <option>8-10 Days</option>
-        </select>
-      </div>
-      <button class="search-btn" onclick="searchTrip()">Search Trips</button>
-    </section>
-
-    <section id="destinations" class="section">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">POPULAR PLACES</p>
-          <h2>Top destinations</h2>
+    <!-- Popular Destinations Section -->
+    <section class="container" id="destinations">
+        <div class="section-header">
+            <div class="section-title">
+                <h2>Trending Destinations</h2>
+                <p>Hand-picked spots loved by our travelers this season</p>
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterCards('all')">All</button>
+                <button class="filter-btn" onclick="filterCards('europe')">Europe</button>
+                <button class="filter-btn" onclick="filterCards('asia')">Asia</button>
+            </div>
         </div>
-        <p>From beaches to mountains, discover places worth remembering.</p>
-      </div>
-      <div class="destination-grid">
-        <article class="destination-card goa">
-          <div class="overlay"></div>
-          <div class="card-content"><span>Beach</span><h3>Goa</h3><p>Sun, sand & vibrant nights</p></div>
-        </article>
-        <article class="destination-card manali">
-          <div class="overlay"></div>
-          <div class="card-content"><span>Mountains</span><h3>Manali</h3><p>Snowy peaks & peaceful valleys</p></div>
-        </article>
-        <article class="destination-card jaipur">
-          <div class="overlay"></div>
-          <div class="card-content"><span>Heritage</span><h3>Jaipur</h3><p>Royal forts & colourful culture</p></div>
-        </article>
-        <article class="destination-card kerala">
-          <div class="overlay"></div>
-          <div class="card-content"><span>Nature</span><h3>Kerala</h3><p>Backwaters, beaches & greenery</p></div>
-        </article>
-      </div>
-    </section>
 
-    <section id="packages" class="section light">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">TRAVEL PACKAGES</p>
-          <h2>Plan it. Pack it. Go.</h2>
+        <div class="grid" id="destinationGrid">
+            <!-- Card 1 -->
+            <div class="card" data-category="europe">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" alt="Paris">
+                    <span class="badge">7 Days</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> Paris, France</span>
+                        <span class="rating"><i class="fa-solid fa-star"></i> 4.9 (124)</span>
+                    </div>
+                    <h3>Romantic Parisian Escape</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">Experience fine dining, art history, and iconic architecture along the Seine.</p>
+                    <div class="card-footer">
+                        <div class="price-tag">
+                            <span>Starting from</span>
+                            <strong>$799</strong>
+                        </div>
+                        <button class="btn-primary" style="padding: 8px 16px; font-size: 13px;" onclick="openModal()">Explore</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card" data-category="asia">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Bali">
+                    <span class="badge">10 Days</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> Bali, Indonesia</span>
+                        <span class="rating"><i class="fa-solid fa-star"></i> 4.8 (98)</span>
+                    </div>
+                    <h3>Tropical Paradise & Temples</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">Unwind on pristine shores, explore rainforest sanctuaries, and experience rich culture.</p>
+                    <div class="card-footer">
+                        <div class="price-tag">
+                            <span>Starting from</span>
+                            <strong>$599</strong>
+                        </div>
+                        <button class="btn-primary" style="padding: 8px 16px; font-size: 13px;" onclick="openModal()">Explore</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card" data-category="asia">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80" alt="Tokyo">
+                    <span class="badge">8 Days</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> Tokyo, Japan</span>
+                        <span class="rating"><i class="fa-solid fa-star"></i> 5.0 (215)</span>
+                    </div>
+                    <h3>Modern Metropolis & Tradition</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">Witness neon-lit skyscrapers sitting harmoniously beside historic shrines.</p>
+                    <div class="card-footer">
+                        <div class="price-tag">
+                            <span>Starting from</span>
+                            <strong>$999</strong>
+                        </div>
+                        <button class="btn-primary" style="padding: 8px 16px; font-size: 13px;" onclick="openModal()">Explore</button>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="package-grid">
-        <article class="package">
-          <div class="package-img package-goa"></div>
-          <div class="package-body">
-            <div class="rating">★★★★★ <small>4.9</small></div>
-            <h3>Goa Beach Escape</h3>
-            <p>4 Days / 3 Nights • Hotels • Sightseeing</p>
-            <div class="package-bottom"><strong>₹12,999</strong><button onclick="bookPackage('Goa Beach Escape')">Book Now</button></div>
-          </div>
-        </article>
-        <article class="package">
-          <div class="package-img package-manali"></div>
-          <div class="package-body">
-            <div class="rating">★★★★★ <small>4.8</small></div>
-            <h3>Manali Mountain Trip</h3>
-            <p>5 Days / 4 Nights • Hotel • Transfers</p>
-            <div class="package-bottom"><strong>₹15,499</strong><button onclick="bookPackage('Manali Mountain Trip')">Book Now</button></div>
-          </div>
-        </article>
-        <article class="package">
-          <div class="package-img package-kerala"></div>
-          <div class="package-body">
-            <div class="rating">★★★★★ <small>4.9</small></div>
-            <h3>Kerala Nature Tour</h3>
-            <p>6 Days / 5 Nights • Houseboat • Meals</p>
-            <div class="package-bottom"><strong>₹19,999</strong><button onclick="bookPackage('Kerala Nature Tour')">Book Now</button></div>
-          </div>
-        </article>
-      </div>
     </section>
 
-    <section id="about" class="about section">
-      <div class="about-box">
-        <p class="eyebrow">WHY TRAVELVISTA?</p>
-        <h2>Travel made simple.</h2>
-        <p>TravelVista is a student capstone project designed as a modern travel and tourism website. Users can explore destinations, compare packages and start a booking request from one place.</p>
-        <div class="stats">
-          <div><strong>25+</strong><span>Destinations</span></div>
-          <div><strong>50+</strong><span>Packages</span></div>
-          <div><strong>4.8/5</strong><span>Avg. Rating</span></div>
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal">
+            <button class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            <h3>Book Your Trip</h3>
+            <p>Fill out the details below and our concierge team will reach out within 2 hours.</p>
+            
+            <form onsubmit="handleBooking(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Alex Morgan" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="alex@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Destination</label>
+                    <input type="text" placeholder="e.g. Tokyo, Japan" required>
+                </div>
+                <button type="submit" class="btn-primary">Confirm Inquiry</button>
+            </form>
         </div>
-      </div>
-    </section>
+    </div>
 
-    <section id="contact" class="contact section">
-      <div>
-        <p class="eyebrow">GET IN TOUCH</p>
-        <h2>Ready for your next adventure?</h2>
-        <p>Tell us where you want to go and we will help you plan the journey.</p>
-      </div>
-      <form onsubmit="submitContact(event)">
-        <input id="name" type="text" placeholder="Your name" required>
-        <input id="email" type="email" placeholder="Email address" required>
-        <textarea id="message" rows="4" placeholder="Tell us about your trip" required></textarea>
-        <button class="primary" type="submit">Send Enquiry</button>
-      </form>
-    </section>
-  </main>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Travel<span>Vist</span></div>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 TravelVist Inc. All rights reserved.</p>
+        </div>
+    </footer>
 
-  <footer>
-    <div class="logo">Travel<span>Vista</span></div>
-    <p>© 2026 TravelVista. Student Capstone Project.</p>
-  </footer>
+    <!-- JavaScript Interactions -->
+    <script>
+        const modal = document.getElementById('bookingModal');
 
-  <div id="toast" class="toast"></div>
-  <script src="script.js"></script>
+        function openModal() {
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        // Close modal on background click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Handle form submission simulation
+        function handleBooking(e) {
+            e.preventDefault();
+            alert('Thank you! Your trip inquiry has been submitted successfully. Our agent will contact you shortly.');
+            closeModal();
+        }
+
+        // Simple Card Filtering Logic
+        function filterCards(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
 </body>
 </html>
